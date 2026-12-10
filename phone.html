@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <title>{{if .Saved}}File saved{{else if .Download}}Download file{{else}}Send file{{end}} · toss</title>
+  <style>
+    :root { color-scheme: light; font-family: "Inter", system-ui, sans-serif; color: #172a23; background: #f6f7ef; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; align-items: center; padding: 28px 20px; }
+    main { width: min(100%, 28rem); margin: 0 auto; }
+    header { display: flex; align-items: center; gap: .55rem; margin-bottom: clamp(2.4rem, 8vh, 5rem); }
+    .brand { font-size: 1.55rem; letter-spacing: -.08em; font-weight: 780; }
+    .mark { position: relative; width: 1.8rem; height: 1.8rem; border-radius: .5rem; background: #d7ed9f; }
+    .mark::before, .mark::after { content: ''; position: absolute; width: .72rem; height: .85rem; border: 2px solid #244832; border-radius: 2px; }
+    .mark::before { left: .35rem; top: .58rem; } .mark::after { left: .66rem; top: .32rem; background: #d7ed9f; }
+    h1 { font-size: clamp(2.55rem, 11vw, 4rem); line-height: 1.03; letter-spacing: -.065em; margin: 0 0 1.65rem; font-weight: 700; }
+    .file, .picker { display: block; padding: 1rem 1.1rem; border: 1px solid #cbd4c8; background: #fff; border-radius: .8rem; }
+    .file strong, .saved { overflow-wrap: anywhere; }
+    .file strong { font-size: 1.06rem; }
+    .meta { display: block; margin-top: .35rem; color: #526357; font-size: .9rem; }
+    .picker label { display: block; font-size: .92rem; font-weight: 650; margin-bottom: .65rem; }
+    input { font: inherit; max-width: 100%; color: #354e40; }
+    input::file-selector-button { font: inherit; color: #294733; padding: .5rem .7rem; margin-right: .55rem; border: 0; border-radius: .35rem; background: #e8efdf; cursor: pointer; }
+    button, .button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.4rem; margin-top: .9rem; padding: .85rem 1.2rem; border: 0; border-radius: .75rem; background: #224b35; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    .button { text-decoration: none; }
+    button:hover, .button:hover { background: #183d2a; } button:focus-visible, .button:focus-visible, input:focus-visible { outline: 3px solid #6d842b; outline-offset: 4px; }
+    button span, .button span { font-size: 1.25rem; line-height: 1; }
+    .hint { margin: 1.25rem 0 0; color: #526357; font-size: .9rem; line-height: 1.6; }
+    .error { border-left: 3px solid #ad573d; padding-left: .8rem; color: #803721; line-height: 1.5; }
+    .saved { margin: 0; font-size: 1.1rem; line-height: 1.6; }
+    @media (max-height: 480px) { header { margin-bottom: 1.2rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="mark" aria-hidden="true"></span><span class="brand">toss</span></header>
+    {{if .Saved}}
+    <h1>File saved.</h1>
+    <p class="saved"><strong>{{.Saved}}</strong> is now on the laptop.</p>
+    <p class="hint">You can close this tab.</p>
+    {{else if .Download}}
+    <h1>From laptop to phone.</h1>
+    <div class="file"><strong dir="auto">{{.Name}}</strong><span class="meta">{{.Size}}</span></div>
+    <a class="button" href="{{.FileURL}}" download>Download file <span aria-hidden="true">↓</span></a>
+    <p class="hint">One-time link · start before {{.Expires}}.</p>
+    {{else}}
+    <h1>From phone to laptop.</h1>
+    {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+    <form method="post" enctype="multipart/form-data">
+      <div class="picker"><label for="file">File from your phone</label><input id="file" name="file" type="file" required aria-describedby="limit"></div>
+      <button type="submit">Send to laptop <span aria-hidden="true">↑</span></button>
+    </form>
+    <p class="hint" id="limit">Up to {{.Limit}} · start before {{.Expires}}.</p>
+    {{end}}
+  </main>
+</body>
+</html>

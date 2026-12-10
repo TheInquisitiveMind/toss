@@ -1,0 +1,24 @@
+# Built programs
+/toss
+/toss.exe
+*.test
+
+# Go coverage and profiles
+*.out
+*.prof
+
+# Unfinished uploads when receiving into this folder
+.toss-*.part
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Local Claude Code settings
+.claude/settings.local.json
