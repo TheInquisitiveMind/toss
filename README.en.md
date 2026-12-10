@@ -70,3 +70,7 @@ You have five minutes to start the transfer. After a successful upload from your
 If your phone can't open the page, check that both devices are connected to the same network and that your laptop's firewall allows the app to accept connections on private networks. Guest Wi-Fi networks may isolate devices from one another. If you have multiple network interfaces or an active VPN, set `TOSS_IP` to the IPv4 address of your laptop's Wi-Fi interface. Example for macOS and Linux: `TOSS_IP=192.168.1.15 ./toss ticket.pdf`. In PowerShell, set `$env:TOSS_IP = '192.168.1.15'` before running the program.
 
 If something doesn't work, run the program with `TOSS_DEBUG=1` (in PowerShell, `$env:TOSS_DEBUG = '1'`). The terminal then shows every request from your phone, without the secret part of the address.
+
+## License
+
+This program is released under the MIT License. See [LICENSE](LICENSE) for the full text.

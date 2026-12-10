@@ -72,4 +72,6 @@ Jeżeli telefon nie otwiera strony, sprawdź, czy oba urządzenia są w tej same
 
 Jeśli coś nie działa, uruchom program z `TOSS_DEBUG=1` (w PowerShellu `$env:TOSS_DEBUG = '1'`). Terminal pokaże wtedy każde żądanie telefonu, bez tajnej części adresu.
 
+## Licencja
 
+Program jest udostępniony na licencji MIT. Pełny tekst znajdziesz w pliku [LICENSE](LICENSE).
