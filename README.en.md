@@ -7,13 +7,17 @@ Finally, no more uploading files to cloud storage or emailing them to yourself! 
 
 ## Getting started
 
-Extract the archive, open a terminal in the `toss` directory next to the `go.mod` file, and use Go 1.25 or newer. On the first build, Go will download the project dependencies.
+**Requirements:** Go 1.25 or newer.
+
+Get the code and build the program:
 
 ```sh
+git clone https://github.com/TheInquisitiveMind/toss.git
+cd toss
 go build .
 ```
 
-On macOS and Linux, run `./toss`. On Windows PowerShell, use `.\toss.exe`.
+On the first build, Go downloads the project dependencies. On macOS and Linux, run `./toss`. On Windows PowerShell, use `.\toss.exe`.
 
 You can also install the program with a single command, without downloading the code:
 
@@ -21,7 +25,7 @@ You can also install the program with a single command, without downloading the 
 go install github.com/TheInquisitiveMind/toss@latest
 ```
 
-Go saves the `toss` program in `~/go/bin` (on Windows, `%USERPROFILE%\go\bin`). Add that directory to your PATH to run `toss` from anywhere.
+Go saves the `toss` program in `~/go/bin` (on Windows, `%USERPROFILE%\go\bin`). Add that directory to your PATH to run `toss` from anywhere. In the examples below, type `toss` instead of `./toss`.
 
 ## From laptop to phone
 

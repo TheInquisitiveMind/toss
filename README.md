@@ -8,13 +8,17 @@ W końcu bez wysyłania sobie na dysk lub przez email! :)
 
 ## Pierwsze uruchomienie
 
-Rozpakuj archiwum, otwórz terminal w katlogu `toss` obok pliku `go.mod` i użyj Go 1.25 lub nowszego. Przy pierwszym budowaniu Go pobierze zależności projektu.
+**Wymagania:** Go 1.25 lub nowszy.
+
+Pobierz kod i zbuduj program:
 
 ```sh
+git clone https://github.com/TheInquisitiveMind/toss.git
+cd toss
 go build .
 ```
 
-Na macOS i Linuksie uruchamiaj `./toss`. W PowerShellu na Windowsie używaj `.\toss.exe`.
+Przy pierwszym budowaniu Go pobierze zależności projektu. Na macOS i Linuksie uruchamiaj `./toss`. W PowerShellu na Windowsie używaj `.\toss.exe`.
 
 Możesz też zainstalować program jednym poleceniem, bez pobierania kodu:
 
@@ -22,7 +26,7 @@ Możesz też zainstalować program jednym poleceniem, bez pobierania kodu:
 go install github.com/TheInquisitiveMind/toss@latest
 ```
 
-Go zapisze program `toss` w katalogu `~/go/bin` (na Windowsie `%USERPROFILE%\go\bin`). Dodaj ten katalog do zmiennej PATH, a uruchomisz `toss` z dowolnego miejsca.
+Go zapisze program `toss` w katalogu `~/go/bin` (na Windowsie `%USERPROFILE%\go\bin`). Dodaj ten katalog do zmiennej PATH, a uruchomisz `toss` z dowolnego miejsca. W przykładach poniżej wpisuj wtedy `toss` zamiast `./toss`.
 
 ## Z laptopa na telefon
 
