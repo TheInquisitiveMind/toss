@@ -16,6 +16,14 @@ go build .
 
 Na macOS i Linuksie uruchamiaj `./toss`. W PowerShellu na Windowsie używaj `.\toss.exe`.
 
+Możesz też zainstalować program jednym poleceniem, bez pobierania kodu:
+
+```sh
+go install github.com/TheInquisitiveMind/toss@latest
+```
+
+Go zapisze program `toss` w katalogu `~/go/bin` (na Windowsie `%USERPROFILE%\go\bin`). Dodaj ten katalog do zmiennej PATH, a uruchomisz `toss` z dowolnego miejsca.
+
 ## Z laptopa na telefon
 
 ```sh
@@ -24,8 +32,7 @@ Na macOS i Linuksie uruchamiaj `./toss`. W PowerShellu na Windowsie używaj `.\t
 
 Wybierz istniejący plik. Połącz telefon z tą samą siecią Wi-Fi co laptop, zeskanuj kod aparatem i stuknij **Download file**. Pod kodem znajdziesz adres do skopiowania. Jeśli terminal zniekształca QR, otwórz na laptopie ten adres z dopiskiem `/qr.png`. Samo otwarcie strony pozwala sprawdzić nazwę i rozmiar pliku. Dopiero przycisk rozpoczyna transfer.
 
-![img.png](img.png)
-
+<img src="img.png" width="250" height="400">
 
 
 ## Z telefonu na laptop

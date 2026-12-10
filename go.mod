@@ -1,4 +1,4 @@
-module toss
+module github.com/TheInquisitiveMind/toss
 
 go 1.25.0
 

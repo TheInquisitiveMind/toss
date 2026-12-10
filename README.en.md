@@ -15,6 +15,14 @@ go build .
 
 On macOS and Linux, run `./toss`. On Windows PowerShell, use `.\toss.exe`.
 
+You can also install the program with a single command, without downloading the code:
+
+```sh
+go install github.com/TheInquisitiveMind/toss@latest
+```
+
+Go saves the `toss` program in `~/go/bin` (on Windows, `%USERPROFILE%\go\bin`). Add that directory to your PATH to run `toss` from anywhere.
+
 ## From laptop to phone
 
 ```sh
@@ -22,7 +30,7 @@ On macOS and Linux, run `./toss`. On Windows PowerShell, use `.\toss.exe`.
 ```
 
 Choose an existin file. Connect your phone to the same Wi-Fi network as your laptop, scan the QR code with your camera, and tap **Download file**. Below the QR code, you'll find an address you can copy. If your terminal doesn't display the QR code correctly, open that address on your laptop with `/qr.png` appended. Simply opening the page lets you check the file name and size. The transfer only starts when you tap the button.
-![img.png](img.png)
+<img src="img.png" width="250" height="400">
 
 ## From phone to laptop
 
